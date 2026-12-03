@@ -1,4 +1,13 @@
-function EventCard({ title, date, location, category, description }) {
+function EventCard({
+  id,
+  title,
+  date,
+  location,
+  category,
+  description,
+  isFavorite,
+  onToggleFavorite,
+}) {
   const formattedDate = new Date(date).toLocaleDateString('ru-RU', {
     day: 'numeric',
     month: 'long',
@@ -13,9 +22,29 @@ function EventCard({ title, date, location, category, description }) {
           {formattedDate}
         </time>
       </div>
-      <h2 className="event-card__title">{title}</h2>
+      <h2 className="event-card__title">
+        {isFavorite && (
+          <span className="event-card__star" title="В избранном">
+            ★
+          </span>
+        )}
+        {title}
+      </h2>
       <p className="event-card__location">{location}</p>
       <p className="event-card__description">{description}</p>
+      <div className="event-card__actions">
+        <button
+          type="button"
+          className={
+            isFavorite
+              ? 'favorite-button favorite-button--active'
+              : 'favorite-button'
+          }
+          onClick={() => onToggleFavorite(id)}
+        >
+          {isFavorite ? 'Убрать из избранного' : 'В избранное'}
+        </button>
+      </div>
     </article>
   )
 }
