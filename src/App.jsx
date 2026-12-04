@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import initialEvents from './data/events'
+import EventForm from './components/EventForm'
 import EventList from './components/EventList'
 import './App.css'
 
@@ -13,6 +14,21 @@ function App() {
         event.id === id
           ? { ...event, isFavorite: !event.isFavorite }
           : event,
+      ),
+    )
+  }
+
+  const addEvent = (fields) => {
+    const newEvent = {
+      id: Date.now(),
+      ...fields,
+      description: '',
+      isFavorite: false,
+    }
+
+    setEvents(
+      [...events, newEvent].sort(
+        (first, second) => new Date(first.date) - new Date(second.date),
       ),
     )
   }
@@ -49,6 +65,11 @@ function App() {
       </header>
 
       <main className="app-content">
+        <section className="panel">
+          <h2 className="panel__title">Добавить мероприятие</h2>
+          <EventForm categories={categories} onAdd={addEvent} />
+        </section>
+
         <div className="toolbar">
           <div className="filters">
             {filters.map((item) => (

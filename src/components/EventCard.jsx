@@ -31,7 +31,9 @@ function EventCard({
         {title}
       </h2>
       <p className="event-card__location">{location}</p>
-      <p className="event-card__description">{description}</p>
+      {description && (
+        <p className="event-card__description">{description}</p>
+      )}
       <div className="event-card__actions">
         <button
           type="button"
