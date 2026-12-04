@@ -2,6 +2,7 @@ import { useState } from 'react'
 import initialEvents from './data/events'
 import EventForm from './components/EventForm'
 import EventList from './components/EventList'
+import Organizers from './components/Organizers'
 import './App.css'
 
 function App() {
@@ -97,6 +98,8 @@ function App() {
           onToggleFavorite={toggleFavorite}
           emptyMessage={emptyMessage}
         />
+
+        <Organizers />
       </main>
     </div>
   )
