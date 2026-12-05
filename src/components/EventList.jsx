@@ -1,10 +1,6 @@
 import EventCard from './EventCard'
 
-function EventList({
-  events,
-  onToggleFavorite,
-  emptyMessage = 'Нет мероприятий',
-}) {
+function EventList({ events, emptyMessage = 'Нет мероприятий' }) {
   if (events.length === 0) {
     return <p className="event-list__empty">{emptyMessage}</p>
   }
@@ -12,11 +8,7 @@ function EventList({
   return (
     <div className="event-list">
       {events.map((event) => (
-        <EventCard
-          key={event.id}
-          {...event}
-          onToggleFavorite={onToggleFavorite}
-        />
+        <EventCard key={event.id} event={event} />
       ))}
     </div>
   )

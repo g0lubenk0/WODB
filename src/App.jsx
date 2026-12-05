@@ -1,107 +1,52 @@
-import { useState } from 'react'
-import initialEvents from './data/events'
-import EventForm from './components/EventForm'
-import EventList from './components/EventList'
-import Organizers from './components/Organizers'
+import { Link, NavLink, Route, Routes } from 'react-router-dom'
+import { FavoritesProvider } from './context/FavoritesContext'
+import Home from './pages/Home'
+import EventDetails from './pages/EventDetails'
+import Favorites from './pages/Favorites'
 import './App.css'
 
 function App() {
-  const [events, setEvents] = useState(initialEvents)
-  const [filter, setFilter] = useState('all')
-
-  const toggleFavorite = (id) => {
-    setEvents(
-      events.map((event) =>
-        event.id === id
-          ? { ...event, isFavorite: !event.isFavorite }
-          : event,
-      ),
-    )
-  }
-
-  const addEvent = (fields) => {
-    const newEvent = {
-      id: Date.now(),
-      ...fields,
-      description: '',
-      isFavorite: false,
-    }
-
-    setEvents(
-      [...events, newEvent].sort(
-        (first, second) => new Date(first.date) - new Date(second.date),
-      ),
-    )
-  }
-
-  const categories = [...new Set(events.map((event) => event.category))]
-
-  const filters = [
-    { value: 'all', label: 'Все' },
-    { value: 'favorites', label: 'Избранное' },
-    ...categories.map((category) => ({ value: category, label: category })),
-  ]
-
-  const filteredEvents = events.filter((event) => {
-    if (filter === 'all') {
-      return true
-    }
-    if (filter === 'favorites') {
-      return event.isFavorite
-    }
-    return event.category === filter
-  })
-
-  const emptyMessage =
-    events.length === 0
-      ? 'Нет мероприятий'
-      : 'Нет мероприятий по этому фильтру'
-
   return (
-    <div className="app">
-      <header className="app-header">
-        <p className="app-header__label">Афиша</p>
-        <h1 className="app-header__title">Afisha — ближайшие мероприятия</h1>
-        <p className="app-header__count">Всего мероприятий: {events.length}</p>
-      </header>
+    <FavoritesProvider>
+      <div className="app">
+        <header className="app-header">
+          <div className="app-header__inner">
+            <Link className="app-header__brand" to="/">
+              Afisha
+              <span>афиша мероприятий</span>
+            </Link>
 
-      <main className="app-content">
-        <section className="panel">
-          <h2 className="panel__title">Добавить мероприятие</h2>
-          <EventForm categories={categories} onAdd={addEvent} />
-        </section>
-
-        <div className="toolbar">
-          <div className="filters">
-            {filters.map((item) => (
-              <button
-                key={item.value}
-                type="button"
-                className={
-                  item.value === filter
-                    ? 'filter-button filter-button--active'
-                    : 'filter-button'
+            <nav className="app-nav">
+              <NavLink
+                to="/"
+                end
+                className={({ isActive }) =>
+                  isActive ? 'app-nav__link app-nav__link--active' : 'app-nav__link'
                 }
-                onClick={() => setFilter(item.value)}
               >
-                {item.label}
-              </button>
-            ))}
+                Главная
+              </NavLink>
+              <NavLink
+                to="/favorites"
+                className={({ isActive }) =>
+                  isActive ? 'app-nav__link app-nav__link--active' : 'app-nav__link'
+                }
+              >
+                Избранное
+              </NavLink>
+            </nav>
           </div>
-          <p className="toolbar__counter">
-            Показано: {filteredEvents.length} из {events.length}
-          </p>
-        </div>
+        </header>
 
-        <EventList
-          events={filteredEvents}
-          onToggleFavorite={toggleFavorite}
-          emptyMessage={emptyMessage}
-        />
-
-        <Organizers />
-      </main>
-    </div>
+        <main className="app-content">
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/events/:id" element={<EventDetails />} />
+            <Route path="/favorites" element={<Favorites />} />
+          </Routes>
+        </main>
+      </div>
+    </FavoritesProvider>
   )
 }
 
