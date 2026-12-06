@@ -1,9 +1,8 @@
+import { memo } from 'react'
 import { Link } from 'react-router-dom'
-import { useFavorites } from '../context/FavoritesContext'
 import { formatDate } from '../utils/formatDate'
 
-function EventCard({ event }) {
-  const { toggleFavorite } = useFavorites()
+function EventCard({ event, onToggleFavorite }) {
   const { id, title, date, location, category, description, isFavorite } =
     event
 
@@ -37,7 +36,7 @@ function EventCard({ event }) {
               ? 'favorite-button favorite-button--active'
               : 'favorite-button'
           }
-          onClick={() => toggleFavorite(id)}
+          onClick={() => onToggleFavorite(id)}
         >
           {isFavorite ? 'Убрать из избранного' : 'В избранное'}
         </button>
@@ -46,4 +45,4 @@ function EventCard({ event }) {
   )
 }
 
-export default EventCard
+export default memo(EventCard)

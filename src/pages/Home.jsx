@@ -1,11 +1,11 @@
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import { useFavorites } from '../context/FavoritesContext'
 import EventForm from '../components/EventForm'
 import EventList from '../components/EventList'
 import Organizers from '../components/Organizers'
 
 function Home() {
-  const { events, addEvent } = useFavorites()
+  const { events, addEvent, toggleFavorite } = useFavorites()
   const [filter, setFilter] = useState('all')
 
   const categories = [...new Set(events.map((event) => event.category))]
@@ -16,15 +16,17 @@ function Home() {
     ...categories.map((category) => ({ value: category, label: category })),
   ]
 
-  const filteredEvents = events.filter((event) => {
-    if (filter === 'all') {
-      return true
-    }
-    if (filter === 'favorites') {
-      return event.isFavorite
-    }
-    return event.category === filter
-  })
+  const filteredEvents = useMemo(() => {
+    return events.filter((event) => {
+      if (filter === 'all') {
+        return true
+      }
+      if (filter === 'favorites') {
+        return event.isFavorite
+      }
+      return event.category === filter
+    })
+  }, [events, filter])
 
   const emptyMessage =
     events.length === 0
@@ -67,6 +69,7 @@ function Home() {
 
       <EventList
         events={filteredEvents}
+        onToggleFavorite={toggleFavorite}
         emptyMessage={emptyMessage}
       />
 

@@ -2,7 +2,7 @@ import { useFavorites } from '../context/FavoritesContext'
 import EventList from '../components/EventList'
 
 function Favorites() {
-  const { events } = useFavorites()
+  const { events, toggleFavorite } = useFavorites()
   const favorites = events.filter((event) => event.isFavorite)
 
   return (
@@ -14,7 +14,11 @@ function Favorites() {
         </p>
       </div>
 
-      <EventList events={favorites} emptyMessage="Избранных пока нет" />
+      <EventList
+        events={favorites}
+        onToggleFavorite={toggleFavorite}
+        emptyMessage="Избранных пока нет"
+      />
     </>
   )
 }
