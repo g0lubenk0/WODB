@@ -49,10 +49,14 @@ function Organizers() {
     <section className="organizers">
       <h2 className="organizers__title">Организаторы</h2>
 
-      {loading && <p className="organizers__status">Загрузка...</p>}
+      {loading && (
+        <p className="organizers__status" role="status">
+          Загрузка...
+        </p>
+      )}
 
       {!loading && error && (
-        <div className="organizers__error">
+        <div className="organizers__error" role="alert">
           <p>{error}</p>
           <button
             type="button"
@@ -65,7 +69,7 @@ function Organizers() {
       )}
 
       {!loading && !error && (
-        <ul className="organizers__list">
+        <ul className="organizers__list" aria-label="Список организаторов">
           {organizers.map((person) => (
             <li key={person.id} className="organizer">
               <span className="organizer__name">{person.name}</span>

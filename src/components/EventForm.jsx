@@ -74,8 +74,15 @@ function EventForm({ categories, onAdd }) {
           value={form.title}
           onChange={handleChange}
           placeholder="Например, выставка роботов"
+          required
+          aria-invalid={Boolean(errors.title)}
+          aria-describedby={errors.title ? 'event-title-error' : undefined}
         />
-        {errors.title && <span className="form-error">{errors.title}</span>}
+        {errors.title && (
+          <span className="form-error" id="event-title-error">
+            {errors.title}
+          </span>
+        )}
       </div>
 
       <div className="form-field">
@@ -86,8 +93,15 @@ function EventForm({ categories, onAdd }) {
           type="date"
           value={form.date}
           onChange={handleChange}
+          required
+          aria-invalid={Boolean(errors.date)}
+          aria-describedby={errors.date ? 'event-date-error' : undefined}
         />
-        {errors.date && <span className="form-error">{errors.date}</span>}
+        {errors.date && (
+          <span className="form-error" id="event-date-error">
+            {errors.date}
+          </span>
+        )}
       </div>
 
       <div className="form-field">
@@ -99,9 +113,16 @@ function EventForm({ categories, onAdd }) {
           value={form.location}
           onChange={handleChange}
           placeholder="Город, площадка"
+          required
+          aria-invalid={Boolean(errors.location)}
+          aria-describedby={
+            errors.location ? 'event-location-error' : undefined
+          }
         />
         {errors.location && (
-          <span className="form-error">{errors.location}</span>
+          <span className="form-error" id="event-location-error">
+            {errors.location}
+          </span>
         )}
       </div>
 

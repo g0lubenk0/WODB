@@ -17,7 +17,7 @@ function EventCard({ event, onToggleFavorite }) {
         </div>
         <h2 className="event-card__title">
           {isFavorite && (
-            <span className="event-card__star" title="В избранном">
+            <span className="event-card__star" aria-hidden="true">
               ★
             </span>
           )}
@@ -36,6 +36,12 @@ function EventCard({ event, onToggleFavorite }) {
               ? 'favorite-button favorite-button--active'
               : 'favorite-button'
           }
+          aria-label={
+            isFavorite
+              ? `Убрать из избранного: ${title}`
+              : `В избранное: ${title}`
+          }
+          aria-pressed={isFavorite}
           onClick={() => onToggleFavorite(id)}
         >
           {isFavorite ? 'Убрать из избранного' : 'В избранное'}

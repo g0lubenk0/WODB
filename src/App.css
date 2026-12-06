@@ -289,11 +289,11 @@
   font-size: 14px;
 }
 
-.form-field input:focus,
-.form-field select:focus {
+.form-field input:focus-visible,
+.form-field select:focus-visible {
   border-color: #a35c79;
-  outline: 2px solid #e8c6d3;
-  outline-offset: 1px;
+  outline: 3px solid #d9a441;
+  outline-offset: 2px;
 }
 
 .form-error {
@@ -508,4 +508,29 @@
 
 .not-found .back-link {
   margin-top: 18px;
+}
+
+.skip-link {
+  position: absolute;
+  top: -60px;
+  left: 16px;
+  z-index: 100;
+  padding: 10px 16px;
+  border-radius: 8px;
+  background: #fff;
+  color: #7a2c46;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  top: 12px;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 3px solid #d9a441;
+  outline-offset: 2px;
 }

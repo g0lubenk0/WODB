@@ -9,6 +9,10 @@ function App() {
   return (
     <FavoritesProvider>
       <div className="app">
+        <a className="skip-link" href="#main-content">
+          Перейти к содержимому
+        </a>
+
         <header className="app-header">
           <div className="app-header__inner">
             <Link className="app-header__brand" to="/">
@@ -16,7 +20,7 @@ function App() {
               <span>афиша мероприятий</span>
             </Link>
 
-            <nav className="app-nav">
+            <nav className="app-nav" aria-label="Основная навигация">
               <NavLink
                 to="/"
                 end
@@ -38,7 +42,7 @@ function App() {
           </div>
         </header>
 
-        <main className="app-content">
+        <main className="app-content" id="main-content">
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/events/:id" element={<EventDetails />} />
