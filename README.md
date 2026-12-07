@@ -24,3 +24,9 @@ npm run dev
 ## Стек
 
 React 19, Vite, React Router, Material UI.
+
+## Отчёты и скриншоты
+
+- `reports/` — отчёты по этапам 1–6 в формате Word;
+- `screenshots/stage-N/` — скриншоты, которые вставлены в отчёты.
+
