@@ -1,4 +1,13 @@
 import { useEffect, useState } from 'react'
+import {
+  Alert,
+  Box,
+  Button,
+  Paper,
+  Skeleton,
+  Stack,
+  Typography,
+} from '@mui/material'
 
 const ORGANIZERS_URL = 'https://jsonplaceholder.typicode.com/users'
 
@@ -46,41 +55,73 @@ function Organizers() {
   }
 
   return (
-    <section className="organizers">
-      <h2 className="organizers__title">Организаторы</h2>
+    <Paper
+      variant="outlined"
+      sx={{ mt: 3, p: { xs: 2.5, md: 3 } }}
+      aria-label="Организаторы"
+    >
+      <Typography variant="h2" component="h2" sx={{ mb: 2 }}>
+        Организаторы
+      </Typography>
 
       {loading && (
-        <p className="organizers__status" role="status">
-          Загрузка...
-        </p>
+        <Stack spacing={2} role="status" aria-label="Загрузка организаторов">
+          {[0, 1, 2, 3].map((row) => (
+            <Box key={row}>
+              <Skeleton variant="text" width="38%" height={24} />
+              <Skeleton variant="text" width="55%" height={18} />
+            </Box>
+          ))}
+        </Stack>
       )}
 
       {!loading && error && (
-        <div className="organizers__error" role="alert">
-          <p>{error}</p>
-          <button
-            type="button"
-            className="retry-button"
-            onClick={retry}
-          >
-            Повторить
-          </button>
-        </div>
+        <Alert
+          severity="error"
+          action={
+            <Button color="inherit" size="small" onClick={retry}>
+              Повторить
+            </Button>
+          }
+        >
+          {error}
+        </Alert>
       )}
 
       {!loading && !error && (
-        <ul className="organizers__list" aria-label="Список организаторов">
+        <Box
+          sx={{
+            display: 'grid',
+            gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr' },
+            columnGap: 4,
+          }}
+        >
           {organizers.map((person) => (
-            <li key={person.id} className="organizer">
-              <span className="organizer__name">{person.name}</span>
-              <a className="organizer__email" href={`mailto:${person.email}`}>
+            <Box
+              key={person.id}
+              sx={{
+                py: 1.25,
+                borderBottom: '1px solid',
+                borderColor: 'divider',
+              }}
+            >
+              <Typography variant="body2" sx={{ fontWeight: 600 }}>
+                {person.name}
+              </Typography>
+              <Typography
+                variant="body2"
+                component="a"
+                href={`mailto:${person.email}`}
+                color="primary"
+                sx={{ textDecoration: 'none', fontSize: 13 }}
+              >
                 {person.email}
-              </a>
-            </li>
+              </Typography>
+            </Box>
           ))}
-        </ul>
+        </Box>
       )}
-    </section>
+    </Paper>
   )
 }
 

@@ -1,3 +1,4 @@
+import { Box, Typography } from '@mui/material'
 import { useFavorites } from '../context/FavoritesContext'
 import EventList from '../components/EventList'
 
@@ -7,12 +8,14 @@ function Favorites() {
 
   return (
     <>
-      <div className="page-intro">
-        <h1 className="page-title">Избранное</h1>
-        <p className="page-subtitle">
+      <Box className="page-intro">
+        <Typography variant="h1" component="h1">
+          Избранное
+        </Typography>
+        <Typography color="text.secondary" sx={{ mt: 1 }}>
           Мероприятий в избранном: {favorites.length}
-        </p>
-      </div>
+        </Typography>
+      </Box>
 
       <EventList
         events={favorites}
